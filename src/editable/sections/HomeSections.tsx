@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import {
-  ArrowRight, BookOpen, CalendarDays, ChevronRight, Clock3, Eye, Flame, Heart,
+  ArrowRight, BookOpen, ChevronRight, Clock3, Eye, Flame, Heart,
   MessageCircle, PenLine, Search, Sparkles, UserRound, Users,
 } from 'lucide-react'
 import type { SitePost } from '@/lib/site-connector'
@@ -43,14 +43,6 @@ function getAuthorImage(post?: SitePost | null) {
   const content = getContent(post)
   const image = asText(content.avatar) || asText(content.authorImage) || asText(content.logo)
   return image
-}
-
-function getDate(post?: SitePost | null) {
-  const raw = asText((post as unknown as Record<string, unknown>)?.createdAt) || asText(getContent(post).date)
-  if (!raw) return 'Recently'
-  const date = new Date(raw)
-  if (Number.isNaN(date.getTime())) return raw
-  return date.toLocaleDateString('en', { month: 'short', day: '2-digit' })
 }
 
 function initials(name: string) {
@@ -107,7 +99,6 @@ function MetaRow({ post, index = 0, light = false }: { post: SitePost; index?: n
       <span className="inline-flex items-center gap-2 font-semibold">
         <Avatar post={post} size="h-8 w-8" index={index} /> {getAuthor(post)}
       </span>
-      <span className="inline-flex items-center gap-1"><CalendarDays className="h-3.5 w-3.5" /> {getDate(post)}</span>
       <span className="inline-flex items-center gap-1"><Clock3 className="h-3.5 w-3.5" /> {stats.minutes} min read</span>
     </div>
   )
@@ -133,7 +124,6 @@ function FeatureCard({ post, href }: { post: SitePost; href: string }) {
       
         <div className="flex flex-wrap items-center justify-between gap-4">
           <MetaRow post={post} light />
-          <span className="text-sm font-medium text-white/90">{getDate(post)} · {stats.minutes} min read</span>
         </div>
         <Link href={href} className="mt-5 block">
           <h3 className="max-w-4xl text-3xl font-black leading-tight tracking-[-0.05em] sm:text-4xl lg:text-5xl">{post.title}</h3>
